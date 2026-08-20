@@ -83,11 +83,11 @@ Atlas HTTP Router 是无框架、仅 GET 的路由器。JDK HttpServer、Spring 
 | GET /api/v1/packages/{packageId}/business | BusinessAtlasView | 业务概念、规则、事件和用例的叙事视图。 |
 | GET /api/v1/packages/{packageId}/operations | OperationsAtlasView | 运维相关资产与运行态健康摘要。 |
 | GET /api/v1/packages/{packageId}/expert | ExpertAtlasView | 资产、关系、证据和源码引用的专家视图。 |
-| GET /api/v1/packages/{packageId}/assets/{assetId} | ExpertAtlasView.AssetDetail | 一个资产的详细关系与证据。 |
+| GET /api/v1/packages/{packageId}/assets/{assetId} | ExpertAtlasView.AssetDetail | 一个资产的详细关系与证据；方法代码资产还包含 `functionContracts`（输入、输出及已证明的参数/返回值流）。 |
 | GET /api/v1/packages/{packageId}/scenarios/{scenarioId} | ScenarioResolution | 解析已命名的配置场景。 |
-| GET /api/v1/packages/{packageId}/assets/{assetId}/source | SourceFile | 已授权的本地 source JAR 片段。 |
+| GET /api/v1/packages/{packageId}/assets/{assetId}/source | SourceFile | 已授权的 Workspace 工程源码或本地 source JAR 片段。 |
 
-其中 source 路由不是默认开放。服务必须以 --enable-expert-source 明确启动，并且 Workspace 的 sources.sourceArchives 至少声明一个 source JAR。即使开放后，服务也只接受 Package 已知 assetId；它不会接收任意文件路径，因此不能成为“读取服务器任意源码文件”的接口。
+其中 source 路由不是默认开放。服务必须以 --enable-expert-source 明确启动；它只会在 Workspace 已声明的项目根/源码根和受控 sourceArchives 中定位 Package 已知资产。即使开放后，它也只接受 Package 已知 assetId，不会接收任意文件路径，因此不能成为“读取服务器任意源码文件”的接口。
 
 同理，scenario 路由只接受 Package 内已有 scenarioId。HTTP 客户端不能在 query 参数里注入一份临时 Profile、明文 secret 或任意 classpath 来迫使服务器重新推演。
 
