@@ -8,6 +8,41 @@
 
 这不是目录美观问题，而是公共库的基本契约：如果 `atlas-core` 或普通 CLI 间接带入某个框架，用户就会承担版本冲突、漏洞公告、体积和运行时耦合，即使他根本不用该框架。
 
+## 已发布版本与 Maven Central 坐标
+
+`0.0.1` 已发布到 [Maven Central](https://search.maven.org/search?q=g%3Aio.github.vicliu624.explicitarchitecture)。普通 Maven/Gradle 工程不需要额外 repository，也不需要 token：
+
+```text
+groupId:    io.github.vicliu624.explicitarchitecture
+artifactId: explicit-architecture-atlas-<module>
+version:    0.0.1
+```
+
+先导入 BOM，再按需要选择模块。导入 BOM 本身不会引入任何运行时能力：
+
+```xml
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>io.github.vicliu624.explicitarchitecture</groupId>
+      <artifactId>explicit-architecture-atlas-bom</artifactId>
+      <version>0.0.1</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+
+<dependencies>
+  <dependency>
+    <groupId>io.github.vicliu624.explicitarchitecture</groupId>
+    <artifactId>explicit-architecture-atlas-annotations</artifactId>
+  </dependency>
+</dependencies>
+```
+
+GitHub Packages 仍是并行发布渠道，但它需要 GitHub 凭据；面向普通开源消费者时，应优先使用 Maven Central。已发布版本不能覆盖或删除，修复必须使用新的版本号。
+
 ## 工件地图
 
 | 层次 | 代表工件 | 用途 | 不会携带 |
@@ -102,4 +137,3 @@
 - full CLI 必须显式依赖 full starter，而不是把全部实现偷偷塞进普通 CLI。
 
 这意味着新增 adapter 时不只要“编译通过”，还要问：它是否被放在正确的 POM 边界？
-
