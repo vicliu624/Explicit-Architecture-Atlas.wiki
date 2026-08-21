@@ -62,7 +62,7 @@ Atlas 不把项目当成一堆类和依赖箭头。它把系统理解为一份�
 
 ### 我负责 Maven、发布或平台集成
 
-1. [Maven Central 与 POM 完整使用手册](18-Maven-Central与POM完整使用手册.md)
+1. [Maven Central 与 POM 完整使用手册](18-Maven-Central-POM-Consumer-Guide.md)
 2. [Maven 工件、依赖边界与 Starter](04-Maven工件与依赖边界.md)
 3. [Maven Plugin：在构建中生成 Package](13-Maven-Plugin使用指南.md)
 4. [自定义分析器和运行态 Provider](15-扩展Atlas：SPI与适配器.md)
