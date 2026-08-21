@@ -1,6 +1,6 @@
 # Maven 工件与依赖边界
 
-> 想知道**每一个**公开 Maven 坐标应放在 `<dependencies>`、`annotationProcessorPaths`、`<build><plugins>`、Plugin dependencies 还是 `java -jar` 吗？请先阅读 [Maven Central 与 POM 完整使用手册](18-Maven-Central-POM-Consumer-Guide.md)。本页继续解释“为什么 Atlas 必须保持这些依赖边界”。
+> 想知道**每一个**公开 Maven 坐标应放在 `<dependencies>`、`annotationProcessorPaths`、`<build><plugins>`、Plugin dependencies 还是 `java -jar` 吗？请先阅读 [Maven Central 与 POM 完整使用手册](https://github.com/vicliu624/Explicit-Architecture-Atlas/wiki/18-Maven-Central-POM-Consumer-Guide?ref=master)。本页继续解释“为什么 Atlas 必须保持这些依赖边界”。
 
 ## 先回答最重要的依赖问题
 
