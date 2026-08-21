@@ -10,6 +10,7 @@
 
 ## 安装与第一次使用
 
+- [Maven Central 与 POM 完整使用手册](18-Maven-Central与POM完整使用手册)
 - [Maven 工件与依赖边界](04-Maven工件与依赖边界)
 - [第一次生成 Atlas Package](05-第一次生成Atlas-Package)
 - [安全、Workspace 与发布](16-安全、Workspace与发布)

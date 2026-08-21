@@ -62,10 +62,11 @@ Atlas 不把项目当成一堆类和依赖箭头。它把系统理解为一份�
 
 ### 我负责 Maven、发布或平台集成
 
-1. [Maven 工件、依赖边界与 Starter](04-Maven工件与依赖边界.md)
-2. [Maven Plugin：在构建中生成 Package](13-Maven-Plugin使用指南.md)
-3. [自定义分析器和运行态 Provider](15-扩展Atlas：SPI与适配器.md)
-4. [安全、Workspace 与发布](16-安全、Workspace与发布.md)
+1. [Maven Central 与 POM 完整使用手册](18-Maven-Central与POM完整使用手册.md)
+2. [Maven 工件、依赖边界与 Starter](04-Maven工件与依赖边界.md)
+3. [Maven Plugin：在构建中生成 Package](13-Maven-Plugin使用指南.md)
+4. [自定义分析器和运行态 Provider](15-扩展Atlas：SPI与适配器.md)
+5. [安全、Workspace 与发布](16-安全、Workspace与发布.md)
 
 ---
 
@@ -132,4 +133,3 @@ Atlas 已实现 JVM/Maven 通用分析，并以独立 Maven adapter 支持 Sprin
 - 每页都明确区分“为什么存在”“什么时候使用”“如何使用”“不会替你做什么”。
 
 如果你正在让另一个 AI 阅读本项目，请先让它阅读本页、[Explicit Architecture](02-理解Explicit-Architecture.md)、[Maven 工件边界](04-Maven工件与依赖边界.md)、[注解使用策略](06-注解的边界与使用策略.md) 与 [Spring 场景](11-Spring-Bean、配置场景与有效调用.md)。这样它会先理解约束和意图，再开始解释或修改项目。
-
